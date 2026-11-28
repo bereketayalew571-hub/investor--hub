@@ -3,220 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Investor Hub</title>
+  <title>የመጀመሪያ ድረ-ገጽ</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="navbar">
-    <div class="brand">INVESTOR HUB</div>
-    <nav class="nav-links" id="navLinks">
-      <button type="button" class="nav-btn active" data-page="home">1. Home</button>
-      <button type="button" class="nav-btn" data-page="options">2. Options</button>
-      <button type="button" class="nav-btn" data-page="tiers">3. Tiers</button>
-      <button type="button" class="nav-btn" data-page="verify">4. Verify</button>
-      <button type="button" class="nav-btn" data-page="withdraw">Withdraw</button>
+  <header class="top-bar">
+    <div class="logo">MY WEB FRONTEND</div>
+    <nav class="menu">
+      <button type="button" class="tab-btn active" data-view="home">1. መግቢያ</button>
+      <button type="button" class="tab-btn" data-view="plans">2. አማራጮች</button>
+      <button type="button" class="tab-btn" data-view="summary">3. ማጠቃለያ</button>
     </nav>
   </header>
 
-  <main class="container">
-    <!-- PAGE 1: HOME -->
-    <section id="page-home" class="page active">
-      <div class="hero-banner">
-        <div class="coin-main">$</div>
-        <div class="coin-row">
-          <span>$</span>
-          <span>$</span>
-          <span>$</span>
-        </div>
+  <main class="page-wrap">
+    <!-- ገጽ 1 -->
+    <section id="view-home" class="panel active">
+      <h1>እንኳን ደህና መጡ</h1>
+      <p class="lead">ይህ የድረ-ገጽ Frontend በተግባር እንዴት እንደሚዋቀር እና እንደሚታይ የምናይበት ገጽ ነው።</p>
+
+      <div class="form-group">
+        <label for="userName">ስምህ</label>
+        <input type="text" id="userName" placeholder="ስምህን አስገባ" />
       </div>
 
-      <h1>Welcome to Investor</h1>
-      <p class="subtitle">Structured tracks, clear invite targets, and direct Telebirr verification.</p>
-
-      <div class="steps-grid">
-        <div class="step-box">
-          <small>Step 1</small>
-          <strong>Quick Profile</strong>
-        </div>
-        <div class="step-box">
-          <small>Step 2</small>
-          <strong>Pick Track or Withdraw</strong>
-        </div>
-        <div class="step-box">
-          <small>Step 3</small>
-          <strong>Choose Tier & Pay</strong>
-        </div>
-        <div class="step-box">
-          <small>Step 4</small>
-          <strong>Invite & Get Paid</strong>
-        </div>
+      <div class="form-group">
+        <label for="userGoal">ዋና ዓላማህ</label>
+        <input type="text" id="userGoal" placeholder="ለምሳሌ፡ Frontend በደንብ መረዳት" />
       </div>
 
-      <form id="profileForm" class="card-form">
-        <label for="fullName">Full Name</label>
-        <input type="text" id="fullName" placeholder="Enter your full name" required />
-
-        <label for="contactInfo">Phone Number or Telegram Username</label>
-        <input type="text" id="contactInfo" placeholder="e.g. 09XXXXXXXX or @username" required />
-
-        <p id="homeError" class="error-msg"></p>
-        <button type="submit" id="homeNextBtn" class="btn-primary">Next</button>
-      </form>
+      <p id="homeMsg" class="feedback"></p>
+      <button type="button" id="goPlansBtn" class="btn-gold">ቀጥል ወደ አማራጮች</button>
     </section>
 
-    <!-- PAGE 2: OPTIONS -->
-    <section id="page-options" class="page">
-      <h2>2. Select Your Earning Track</h2>
-      <p class="subtitle" id="welcomeUserText">Choose how you want to grow your balance.</p>
+    <!-- ገጽ 2 -->
+    <section id="view-plans" class="panel">
+      <h2>አማራጭ ምረጥ</h2>
+      <p class="lead" id="greetingLine">ከታች ካሉት አማራጮች አንዱን ምረጥ።</p>
 
-      <div class="cards-grid">
-        <div class="track-card" data-track="Task Only / Starter Track">
-          <span class="badge">Starter</span>
-          <h3>Task Only / Starter Track</h3>
-          <p>Complete daily platform tasks with zero invite requirements.</p>
-          <ul>
-            <li>Daily simple task rewards</li>
-            <li>Low entry tier</li>
-            <li>Direct Telebirr payout</li>
-          </ul>
-          <button type="button" class="btn-outline select-track-btn">Select Track</button>
+      <div class="cards">
+        <div class="card" data-choice="Basic Frontend">
+          <h3>Basic Track</h3>
+          <p>የ HTML መዋቅር፣ CSS ዲዛይን እና ቀላል JS ማስተዋል።</p>
+          <button type="button" class="btn-line choose-btn">ይህን ምረጥ</button>
         </div>
 
-        <div class="track-card" data-track="Invite Booster Track">
-          <span class="badge">Popular</span>
-          <h3>Invite Booster Track</h3>
-          <p>Higher returns unlocked by inviting active members.</p>
-          <ul>
-            <li>Bonus per verified invite</li>
-            <li>Priority Telebirr processing</li>
-            <li>Trackable invite target</li>
-          </ul>
-          <button type="button" class="btn-outline select-track-btn">Select Track</button>
-        </div>
-
-        <div class="track-card" data-track="Task + Invite Pro Track">
-          <span class="badge">Max Yield</span>
-          <h3>Task + Invite Pro Track</h3>
-          <p>Combine daily tasks and referral bonuses for maximum payout.</p>
-          <ul>
-            <li>Highest tier multiplier</li>
-            <li>Full task + invite rewards</li>
-            <li>5-minute withdrawal SLA</li>
-          </ul>
-          <button type="button" class="btn-outline select-track-btn">Select Track</button>
+        <div class="card" data-choice="Interactive UI">
+          <h3>Interactive Track</h3>
+          <p>Multi-page ገጾች፣ forms እና የግብዓት ማረጋገጫ።</p>
+          <button type="button" class="btn-line choose-btn">ይህን ምረጥ</button>
         </div>
       </div>
 
-      <div class="action-row">
-        <button type="button" class="btn-secondary" data-goto="home">Back</button>
-        <button type="button" class="btn-secondary" data-goto="withdraw">Go to Withdraw</button>
-      </div>
+      <button type="button" class="btn-dark" data-back="home">ተመለስ</button>
     </section>
 
-    <!-- PAGE 3: TIERS & TELEBIRR PAYMENT -->
-    <section id="page-tiers" class="page">
-      <h2>3. Choose Tier & Telebirr Payment</h2>
-      <p class="subtitle">Selected Track: <strong id="selectedTrackDisplay">Task Only / Starter Track</strong></p>
+    <!-- ገጽ 3 -->
+    <section id="view-summary" class="panel">
+      <h2>የተመረጠ መረጃ ማጠቃለያ</h2>
+      <p class="lead">ያስገባኸው መረጃ በ Frontend ውስጥ እንዴት እንደሚቀናበር እዚህ ይታያል፦</p>
 
-      <div class="cards-grid">
-        <div class="tier-card" data-tier="Bronze Tier - 500 ETB (Return: 900 ETB | Invites: 1)">
-          <h3>Bronze Tier</h3>
-          <div class="price">500 ETB</div>
-          <p>Expected Return: <strong>900 ETB</strong></p>
-          <p>Invite Target: <strong>1 Active Invite</strong></p>
-          <button type="button" class="btn-outline select-tier-btn">Choose Bronze</button>
-        </div>
-
-        <div class="tier-card" data-tier="Silver Tier - 1,500 ETB (Return: 2,800 ETB | Invites: 2)">
-          <h3>Silver Tier</h3>
-          <div class="price">1,500 ETB</div>
-          <p>Expected Return: <strong>2,800 ETB</strong></p>
-          <p>Invite Target: <strong>2 Active Invites</strong></p>
-          <button type="button" class="btn-outline select-tier-btn">Choose Silver</button>
-        </div>
-
-        <div class="tier-card" data-tier="Gold Tier - 3,000 ETB (Return: 6,000 ETB | Invites: 3)">
-          <h3>Gold Tier</h3>
-          <div class="price">3,000 ETB</div>
-          <p>Expected Return: <strong>6,000 ETB</strong></p>
-          <p>Invite Target: <strong>3 Active Invites</strong></p>
-          <button type="button" class="btn-outline select-tier-btn">Choose Gold</button>
-        </div>
+      <div class="summary-box">
+        <p><strong>ስም፦</strong> <span id="sumName">አልተሞላም</span></p>
+        <p><strong>ዓላማ፦</strong> <span id="sumGoal">አልተሞላም</span></p>
+        <p><strong>የተመረጠ አማራጭ፦</strong> <span id="sumChoice">ገና አልተመረጠም</span></p>
       </div>
 
-      <div class="payment-box">
-        <h3>Official Telebirr Deposit Details</h3>
-        <p><strong>Account Name:</strong> Bereket</p>
-        <p><strong>Telebirr Number:</strong> <span class="highlight">0950874265</span></p>
-        <p class="small-note">Send your selected tier amount via Telebirr, copy the Transaction ID, and verify on the next step.</p>
-      </div>
-
-      <div class="action-row">
-        <button type="button" class="btn-secondary" data-goto="options">Back</button>
-        <button type="button" class="btn-primary" data-goto="verify">Proceed to Verify</button>
-      </div>
-    </section>
-
-    <!-- PAGE 4: VERIFY & INVITE COUNTER -->
-    <section id="page-verify" class="page">
-      <h2>4. Verify Deposit & Track Invites</h2>
-      <p class="subtitle">Submit your Telebirr transaction ID for instant admin verification.</p>
-
-      <div class="invite-panel">
-        <div>
-          <strong>Your Referral Link:</strong>
-          <div id="refLinkBox" class="ref-code">https://bereketayalew571-hub.github.io/investor--hub/?ref=USER</div>
-        </div>
-        <div class="invite-counter-box">
-          <span>Verified Invites: <strong id="inviteCountDisplay">0</strong></span>
-          <button type="button" id="addInviteBtn" class="btn-small">+ Log Invite</button>
-        </div>
-      </div>
-
-      <form id="verifyForm" class="card-form">
-        <label for="selectedSummary">Selected Plan</label>
-        <input type="text" id="selectedSummary" readonly />
-
-        <label for="txId">Telebirr Transaction Reference / ID</label>
-        <input type="text" id="txId" placeholder="e.g. BHG8923KL1" required />
-
-        <p id="verifyStatus" class="status-msg"></p>
-        <button type="submit" class="btn-primary">Submit Verification</button>
-      </form>
-
-      <div class="action-row">
-        <button type="button" class="btn-secondary" data-goto="tiers">Back</button>
-        <button type="button" class="btn-secondary" data-goto="withdraw">Go to Withdraw</button>
-      </div>
-    </section>
-
-    <!-- PAGE 5: WITHDRAW -->
-    <section id="page-withdraw" class="page">
-      <h2>Withdraw Funds</h2>
-      <p class="subtitle">Fast Telebirr payout within <strong>5 minutes SLA</strong> after Invest + Invite verification.</p>
-
-      <div class="sla-banner">
-        <strong>Payout Policy:</strong> Withdrawals require both active investment verification and your tier's invite target completed. Standard payout time: <strong>Under 5 Minutes</strong>.
-      </div>
-
-      <form id="withdrawForm" class="card-form">
-        <label for="withdrawPhone">Your Telebirr Number</label>
-        <input type="text" id="withdrawPhone" placeholder="09XXXXXXXX" required />
-
-        <label for="withdrawAmount">Amount (ETB)</label>
-        <input type="number" id="withdrawAmount" placeholder="e.g. 900" min="100" required />
-
-        <label class="checkbox-row">
-          <input type="checkbox" id="confirmInvestInvite" required />
-          <span>I confirm my Investment Deposit & Invite Target are completed.</span>
-        </label>
-
-        <p id="withdrawStatus" class="status-msg"></p>
-        <button type="submit" class="btn-primary">Request 5-Min Payout</button>
-      </form>
-
-      <div class="action-row">
-        <button type="button" class="btn-secondary" data-goto="home">Back to Home</button>
+      <div class="row-btns">
+        <button type="button" class="btn-dark" data-back="plans">ወደ አማራጮች ተመለስ</button>
+        <button type="button" class="btn-gold" data-back="home">ወደ መግቢያ ተመለስ</button>
       </div>
     </section>
   </main>
