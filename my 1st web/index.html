@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investor Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-bar">
+      <div class="brand">INVESTOR HUB</div>
+      <div class="profile-pill" id="profilePill">
+        <span id="pillName"></span> • <span id="pillContact"></span>
+      </div>
+      <div class="step-indicator">
+        <span class="step-tag active" id="tag-1">1. Home</span>
+        <span class="step-tag" id="tag-2">2. Options</span>
+        <span class="step-tag" id="tag-3">3. Tiers</span>
+        <span class="step-tag" id="tag-4">4. Verify</span>
+        <span class="step-tag" id="tag-withdraw">Withdraw</span>
+      </div>
+    </div>
+
+    <!-- PAGE 1: HOME + QUICK PROFILE -->
+    <section class="page active" id="page-1">
+      <div class="dollar-hero">
+        <div class="dollar-symbol">$</div>
+        <div class="dollar-notes">$ &nbsp; $ &nbsp; $</div>
+      </div>
+
+      <h1>Welcome to Investor</h1>
+      <p class="subtitle">Structured tracks, clear invite targets, and direct Telebirr verification.</p>
+
+      <div class="steps-grid">
+        <div class="mini-step"><strong>Step 1</strong>Quick Profile</div>
+        <div class="mini-step"><strong>Step 2</strong>Pick Track or Withdraw</div>
+        <div class="mini-step"><strong>Step 3</strong>Choose Tier &amp; Pay</div>
+        <div class="mini-step"><strong>Step 4</strong>Invite &amp; Get Paid</div>
+      </div>
+
+      <form id="quickProfileForm">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-group">
+          <label for="contactInfo">Phone Number or Telegram Username</label>
+          <input type="text" id="contactInfo" placeholder="e.g. 09XXXXXXXX or @username" required />
+        </div>
+        <div class="status-banner status-error" id="profileError"></div>
+        <button type="submit" class="btn btn-gold">Next</button>
+      </form>
+    </section>
+
+    <!-- PAGE 2: 3 TRACKS + WITHDRAW -->
+    <section class="page" id="page-2">
+      <div class="nav-row">
+        <button type="button" class="btn btn-outline" onclick="showPage('page-1')">Back</button>
+      </div>
+      <h2>Select Track or Withdraw</h2>
+      <p class="subtitle">Choose one of the three tracks or select Withdraw.</p>
+
+      <div class="cards-grid">
+        <div class="option-card" onclick="openTrack('starter')">
+          <span class="badge">Track 1</span>
+          <div class="card-title">Task Only / Starter Track</div>
+          <div class="card-meta">5 structured tiers starting at 200 Birr.</div>
+          <span class="return-highlight">Up to 3,800 Birr Return</span>
+        </div>
+
+        <div class="option-card" onclick="openTrack('booster')">
+          <span class="badge">Track 2</span>
+          <div class="card-title">Invite Booster Track</div>
+          <div class="card-meta">5 boosted tiers with higher invite targets.</div>
+          <span class="return-highlight">Up to 5,500 Birr Return</span>
+        </div>
+
+        <div class="option-card" onclick="openTrack('pro')">
+          <span class="badge">Track 3</span>
+          <div class="card-title">Task + Invite Pro Track</div>
+          <div class="card-meta">5 combined task and invite tiers.</div>
+          <span class="return-highlight">Up to 6,800 Birr Return</span>
+        </div>
+
+        <div class="option-card withdraw-card" onclick="openWithdrawView()">
+          <span class="badge green">Option 4</span>
+          <div class="card-title">Withdraw</div>
+          <div class="card-meta">Submit your name, Telebirr account, and amount.</div>
+          <span class="return-highlight">Payout Within 5 Minutes</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: 5 CHOICES PER SELECTED TRACK -->
+    <section class="page" id="page-3">
+      <div class="nav-row">
+        <button type="button" class="btn btn-outline" onclick="showPage('page-2')">Back to Options</button>
+      </div>
+      <h2 id="selectedTrackTitle">Track Choices</h2>
+      <p class="subtitle" id="selectedTrackSubtitle">Select one of the 5 choices below.</p>
+      <div class="cards-grid" id="choicesContainer"></div>
+    </section>
+
+    <!-- PAGE 4: TELEBIRR + SCREENSHOT + INVITE TRACKER + BOT SUBMISSION -->
+    <section class="page" id="page-4">
+      <div class="nav-row">
+        <button type="button" class="btn btn-outline" onclick="showPage('page-3')">Back to Choices</button>
+        <button type="button" class="btn btn-outline" onclick="showPage('page-2')">All Options</button>
+      </div>
+
+      <h2>Payment, Invite &amp; Verification</h2>
+      <p class="subtitle">Transfer via Telebirr, upload screenshot, add your invited people, and submit.</p>
+
+      <div class="box-section" id="choiceSummaryBox"></div>
+
+      <div class="box-section">
+        <label>1. Payment Method</label>
+        <button type="button" class="btn btn-green" onclick="revealTelebirr()">Telebirr</button>
+
+        <div class="telebirr-box" id="telebirrDetails">
+          <div>Send exact investment amount to Telebirr:</div>
+          <div class="telebirr-num">0950874265</div>
+          <div>Account Name: <strong>Bereket</strong></div>
+        </div>
+
+        <div class="form-group" style="margin-top: 14px;">
+          <label for="paymentScreenshot">2. Upload Payment Screenshot</label>
+          <input type="file" id="paymentScreenshot" accept="image/*" />
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="paymentConfirmedCheck" />
+            I have paid to 0950874265 (Bereket) and attached the payment screenshot.
+          </label>
+        </div>
+
+        <div class="status-banner status-info show">
+          Payment step ready. <strong>Next Step:</strong> Log all required invites below so admin can verify your payment and invites.
+        </div>
+      </div>
+
+      <div class="box-section">
+        <label>3. Invited People Tracker (<span id="inviteCountLabel">0 / 0</span> Invites)</label>
+        <div class="card-meta" style="margin-bottom: 10px;">
+          Add each invited person's name and phone/username. Duplicate contacts are blocked.
+        </div>
+
+        <div class="invite-row-inputs">
+          <input type="text" id="inviteeName" placeholder="Invited person's name" />
+          <input type="text" id="inviteeContact" placeholder="Phone or @username" />
+          <button type="button" class="btn btn-outline" style="margin-bottom:0;" onclick="addInvitePerson()">Add Invite</button>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-fill" id="inviteProgressBar"></div>
+        </div>
+
+        <ul class="invite-list" id="inviteList"></ul>
+
+        <div class="form-group" style="margin-top: 12px;">
+          <label for="inviteProofScreenshot">Invite Proof Screenshot (Optional / Recommended)</label>
+          <input type="file" id="inviteProofScreenshot" accept="image/*" />
+        </div>
+      </div>
+
+      <div class="status-banner status-error" id="verifyError"></div>
+      <div class="status-banner status-warn" id="verifyPendingBanner"></div>
+
+      <button type="button" class="btn btn-gold" onclick="submitInvestmentVerification()">
+        Submit for Verification
+      </button>
+    </section>
+
+    <!-- WITHDRAW VIEW (OPTION 4 FROM PAGE 2) -->
+    <section class="page" id="page-withdraw">
+      <div class="nav-row">
+        <button type="button" class="btn btn-outline" onclick="showPage('page-2')">Back to Options</button>
+      </div>
+
+      <h2>Withdraw</h2>
+      <p class="subtitle">Submit your name, Telebirr account, and withdrawal amount. Verified requests matching your selected tier invest and invite requirements are paid within 5 minutes.</p>
+
+      <form id="withdrawForm" class="box-section">
+        <div class="form-group">
+          <label for="withdrawName">Full Name</label>
+          <input type="text" id="withdrawName" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="withdrawTelebirr">Telebirr Account (Phone Number)</label>
+          <input type="text" id="withdrawTelebirr" placeholder="09XXXXXXXX" required />
+        </div>
+
+        <div class="form-group">
+          <label for="withdrawAmount">Withdraw Amount (Birr)</label>
+          <input type="number" id="withdrawAmount" min="1" step="1" placeholder="Enter amount in Birr" required />
+        </div>
+
+        <div class="form-group">
+          <label for="withdrawTierRef">Selected Tier Reference (Used to check Invest &amp; Invite match)</label>
+          <select id="withdrawTierRef">
+            <option value="">-- Select your tier --</option>
+          </select>
+        </div>
+
+        <div class="status-banner status-error" id="withdrawError"></div>
+        <div class="status-banner status-info" id="withdrawQueueBanner"></div>
+
+        <button type="submit" class="btn btn-gold">Submit Withdrawal Request</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
