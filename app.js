@@ -49,7 +49,6 @@ const state = {
 
 function populateTierSelect() {
   const sel = document.getElementById("withdrawTierRef");
-  if (!sel) return;
   sel.innerHTML = '<option value="">-- Select your tier --</option>';
   Object.entries(TRACKS).forEach(([tKey, tObj]) => {
     tObj.choices.forEach((ch) => {
@@ -63,24 +62,14 @@ function populateTierSelect() {
 
 function showPage(pageId) {
   document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
-  const targetPage = document.getElementById(pageId);
-  if (targetPage) {
-    targetPage.classList.add("active");
-  }
+  document.getElementById(pageId).classList.add("active");
 
   document.querySelectorAll(".step-tag").forEach((t) => t.classList.remove("active"));
-  const tagMap = {
-    "page-1": "tag-1",
-    "page-2": "tag-2",
-    "page-3": "tag-3",
-    "page-4": "tag-4",
-    "page-withdraw": "tag-withdraw"
-  };
-  const activeTag = document.getElementById(tagMap[pageId]);
-  if (activeTag) {
-    activeTag.classList.add("active");
-  }
-
+  if (pageId === "page-1") document.getElementById("tag-1").classList.add("active");
+  if (pageId === "page-2") document.getElementById("tag-2").classList.add("active");
+  if (pageId === "page-3") document.getElementById("tag-3").classList.add("active");
+  if (pageId === "page-4") document.getElementById("tag-4").classList.add("active");
+  if (pageId === "page-withdraw") document.getElementById("tag-withdraw").classList.add("active");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -109,8 +98,6 @@ document.getElementById("quickProfileForm").addEventListener("submit", function 
 function openTrack(trackKey) {
   state.currentTrackKey = trackKey;
   const track = TRACKS[trackKey];
-  if (!track) return;
-
   document.getElementById("selectedTrackTitle").textContent = track.title;
   document.getElementById("selectedTrackSubtitle").textContent = track.subtitle;
 
@@ -343,9 +330,9 @@ document.getElementById("withdrawForm").addEventListener("submit", async functio
         state.selectedChoice && state.selectedChoice.id === found.id ? state.invites.length : 0;
 
       if (wAmount > found.returnAmt || loggedInvites < found.invites) {
-        eligibilityNote = `REJECTED / MISMATCH: Amount ${wAmount} Birr exceeds return ${found.returnAmt} Birr or invites (${loggedInvites}/${found.invites}) are below tier requirement.`;
+        eligibilityNote = `AUTO-FLAGGED FOR REJECTION: Amount ${wAmount} Birr exceeds return ${found.returnAmt} Birr or invites (${loggedInvites}/${found.invites}) are incomplete.`;
       } else {
-        eligibilityNote = `ELIGIBLE FOR PAYOUT WITHIN 5 MINUTES: Matches ${found.label} (${found.invest} Birr invest, ${found.invites} invites, up to ${found.returnAmt} Birr return).`;
+        eligibilityNote = `ELIGIBLE FOR PAYOUT: Matches ${found.label} (${found.invest} Birr invest, ${found.invites} invites, up to ${found.returnAmt} Birr return).`;
       }
     }
   }
@@ -374,9 +361,9 @@ document.getElementById("withdrawForm").addEventListener("submit", async functio
   }
 
   queueBox.innerHTML = `
-    <strong>Queue Slot Assigned: ${queuePosition}</strong><br/>
-    Your name, Telebirr account (<strong>${escapeHtml(wTelebirr)}</strong>), and amount (<strong>${wAmount.toLocaleString()} Birr</strong>) have been sent.<br/>
-    Approved payouts matching your selected tier invest and invite requirements are processed <strong>within 5 minutes</strong>. Requests below or mismatched with tier invest/invite criteria are rejected.
+    <strong>Request Received — Queue Slot ${queuePosition}</strong><br/>
+    Your name, Telebirr account (<strong>${escapeHtml(wTelebirr)}</strong>), and amount (<strong>${wAmount.toLocaleString()} Birr</strong>) have been logged.<br/>
+    Verified requests matching your selected tier invest and invite requirements are paid <strong>within 5 minutes</strong>. Requests below or mismatched with tier invest/invite requirements are rejected.
   `;
   queueBox.classList.add("show");
 });
